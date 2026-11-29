@@ -1,7 +1,6 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { createClient } from '@supabase/supabase-js';
-import App from './App.jsx';
 
 window.supabase = { createClient };
 window.__RECALLBRIDGE_CONFIG__ = {
@@ -9,8 +8,10 @@ window.__RECALLBRIDGE_CONFIG__ = {
   supabaseAnonKey: import.meta.env.VITE_SUPABASE_ANON_KEY,
 };
 
-ReactDOM.createRoot(document.getElementById('root')).render(
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>
-);
+import('./App.jsx').then(({ default: App }) => {
+  ReactDOM.createRoot(document.getElementById('root')).render(
+    <React.StrictMode>
+      <App />
+    </React.StrictMode>
+  );
+});
